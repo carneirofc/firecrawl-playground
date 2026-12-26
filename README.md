@@ -92,6 +92,13 @@ Because of `connect-src 'self'`, the served page can only reach the API through 
 field at another origin is blocked; open the page as `file://` for that instead. Images in scraped Markdown are
 loaded from anywhere, and no referrer is sent with them.
 
+### Calls from other sites
+
+Firecrawl answers every origin (`Access-Control-Allow-Origin: *`), so any website open in your browser could use an
+API that only your network can reach. The proxy therefore answers 403 to `/v1/*` and `/v2/*` calls that a browser
+marks as coming from another site (`Sec-Fetch-Site`, or `Origin` when that is missing). This page, `curl` and other
+non-browser clients are not affected. The Firecrawl API's own port has no such check.
+
 ## Markdown rendering
 
 Firecrawl returns escaped CommonMark with inline HTML, for example `<br> \| [past](…)` on Hacker News. The Markdown,
@@ -122,6 +129,7 @@ copy the same file over, and update this table and the version in the commit mes
 
 ```sh
 cd test && npm ci && npm test   # node:test + jsdom unit tests for www/render.js
+npm run test:proxy              # Caddyfile tests in the pinned Caddy image (CONTAINER_ENGINE, default docker)
 ```
 
 CI (`.github/workflows/image.yml`) runs those tests and hadolint, then pushes

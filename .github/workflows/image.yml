@@ -25,11 +25,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
-      - name: Unit tests (render.js)
+      - name: Tests (render.js, Caddyfile)
         working-directory: test
         run: |
           npm ci --no-audit --no-fund
           npm test
+          npm run test:proxy
 
   lint:
     runs-on: ubuntu-latest

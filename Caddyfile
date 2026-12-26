@@ -9,6 +9,16 @@
 	persist_config off
 }
 
+(firecrawl_api) {
+	@foreignPage expression <<CEL
+		{header.Sec-Fetch-Site} == ""
+			? {header.Origin} != "" && !({header.Origin} in ["http://" + {hostport}, "https://" + {hostport}])
+			: !({header.Sec-Fetch-Site} in ["same-origin", "none"])
+		CEL
+	respond @foreignPage "Cross-site API calls are not allowed" 403
+	reverse_proxy {$FIRECRAWL_UPSTREAM:api:3002}
+}
+
 :{$LISTEN_PORT:8080} {
 	header {
 		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src * data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
@@ -23,10 +33,10 @@
 		respond "ok" 200
 	}
 	handle /v1/* {
-		reverse_proxy {$FIRECRAWL_UPSTREAM:api:3002}
+		import firecrawl_api
 	}
 	handle /v2/* {
-		reverse_proxy {$FIRECRAWL_UPSTREAM:api:3002}
+		import firecrawl_api
 	}
 	handle {
 		root * /srv

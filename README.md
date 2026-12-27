@@ -1,5 +1,10 @@
 # Firecrawl playground
 
+[![Image build](https://github.com/carneirofc/firecrawl-playground/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/carneirofc/firecrawl-playground/actions/workflows/image.yml)
+[![ghcr.io: firecrawl-playground](https://img.shields.io/badge/ghcr.io-firecrawl--playground-2496ED?logo=docker&logoColor=white)](https://github.com/carneirofc/firecrawl-playground/pkgs/container/firecrawl-playground)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/carneirofc/firecrawl-playground/blob/main/LICENSE)
+![Caddy](https://img.shields.io/badge/Caddy-1F88C0?logo=caddy&logoColor=white)
+
 A single static page for poking at a **self-hosted [Firecrawl](https://github.com/firecrawl/firecrawl) API** from a
 browser. It has tabs for Scrape, Map, Crawl, Batch scrape, Search, Extract and a Raw request form. Results show up
 as rendered Markdown, raw Markdown, links, metadata and the raw JSON response. Every request is also logged to the
